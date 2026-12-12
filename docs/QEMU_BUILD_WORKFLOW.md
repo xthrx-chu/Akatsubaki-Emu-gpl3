@@ -1,3 +1,5 @@
+> **GPL-3 fork boundary:** This is a separately licensed engineering workflow. The GPL-3.0-only app release pipeline does not invoke it, link its outputs, or package its QEMU/UTM frameworks, firmware, or data. A successful standalone build is not approval to combine or distribute that runtime with the GPL-3.0-only app.
+
 # QEMU iOS runtime build workflow
 
 This note documents the iOS device-arm64 QEMU runtime build in `.github/workflows/build-qemu-runtime.yml` and the patch/verification scripts it invokes.
