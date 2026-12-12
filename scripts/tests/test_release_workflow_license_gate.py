@@ -150,9 +150,9 @@ class ReleaseWorkflowLicenseGateTests(unittest.TestCase):
         bridge = (ROOT / "iSteam/QEMUNativeBridge.c").read_text()
         core_only = (ROOT / ".github/workflows/build-core-only-ios.yml").read_text()
         bridge_block = dep5.split("Files: iSteam/QEMUNativeBridge.c", 1)[1].split("\n\n", 1)[0]
-        self.assertIn("License: GPL-2.0-only", bridge_block)
+        self.assertIn("License: GPL-3.0-only", bridge_block)
         self.assertNotIn("Apache-2.0 AND GPL-2.0-only", dep5)
-        self.assertIn("SPDX-License-Identifier: GPL-2.0-only", bridge)
+        self.assertIn("SPDX-License-Identifier: GPL-3.0-only", bridge)
         self.assertNotIn("UTM", bridge)
         self.assertNotIn("Apache-2.0", bridge)
         self.assertIn("IPA distribution blocked", package)

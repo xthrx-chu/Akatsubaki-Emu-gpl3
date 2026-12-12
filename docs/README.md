@@ -25,7 +25,8 @@ This directory contains maintained engineering guides. Use this index rather tha
 
 ## Upstream components and integrations
 
-- [GPL-2.0-compatible upstream components](GPL2_COMPATIBLE_UPSTREAM_COMPONENTS.md) — expanded candidate matrix, Plus routing and licence gates.
+- [GPL-3.0-compatible upstream components](GPL2_COMPATIBLE_UPSTREAM_COMPONENTS.md) — candidate matrix, Plus routing and licence gates.
+- [Madeira and Akatsubaki Plus source intake](MADEIRA_PLUS_SOURCE_INTAKE.md) — source links, Madeira licence splits, Plus candidates and admission boundaries.
 - [Vendored upstream source inventory and workflow](VENDORED_UPSTREAM_SOURCES.md) — exact pins, source-only vendor workflow and integration boundaries.
 - [Excluded and not-yet-admitted upstream candidates](../third_party/upstream/EXCLUDED_CANDIDATES.md) — GPL-2.0-only admission boundaries and mixed-licence review register.
 - [Upstream audit inventory requirements](VENDORED_UPSTREAM_SOURCES.md#reproducibility) — checked-in per-file audit evidence required before import.
