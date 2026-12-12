@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Akatsubaki Emu contributors
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: GPL-3.0-only
 import io,json,sys,tarfile,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -12,7 +12,7 @@ class VendorManifestTests(unittest.TestCase):
     def test_manifest_is_pinned_and_emu_only(self):
         sources=validate_manifest(self.manifest)
         self.assertEqual(self.manifest["edition"],"Akatsubaki Emu")
-        self.assertEqual(self.manifest["project_license"],"GPL-2.0-only")
+        self.assertEqual(self.manifest["project_license"],"GPL-3.0-only")
         self.assertTrue(all(len(item["commit"])==40 for item in sources))
         self.assertTrue(all(item["build_enabled"] is False for item in sources))
         self.assertTrue(all(isinstance(item["exceptions"],list) for item in sources))
@@ -20,12 +20,12 @@ class VendorManifestTests(unittest.TestCase):
         self.assertNotIn("DroidDeck",json.dumps(self.manifest))
         self.assertNotIn("Akatsubaki Plus",json.dumps(self.manifest))
     def test_rejects_plus_only_or_incompatible_licences(self):
-        for licence in ("GPL-3.0-only","GPL-3.0-or-later","Apache-2.0","AGPL-3.0-only","MPL-2.0"):
+        for licence in ("GPL-2.0-only","Apache-2.0","AGPL-3.0-only","MPL-2.0"):
             with self.subTest(licence=licence):
                 changed=json.loads(json.dumps(self.manifest)); changed["sources"][0]["license"]=licence
                 with self.assertRaises(VendorError): validate_manifest(changed)
-    def test_accepts_gpl2_compatible_root_license_families(self):
-        for licence in ("BSD-3-Clause","ISC","LGPL-2.1-only","LGPL-2.1-or-later","GPL-2.0-only","GPL-2.0-or-later"):
+    def test_accepts_gpl3_compatible_root_license_families(self):
+        for licence in ("BSD-3-Clause","ISC","LGPL-2.1-only","LGPL-2.1-or-later","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later"):
             with self.subTest(licence=licence):
                 changed=json.loads(json.dumps(self.manifest)); changed["sources"][0]["license"]=licence
                 validate_manifest(changed)
