@@ -32,7 +32,7 @@ All existing snapshots remain source-only. Root-level licence screening does not
 1. GPL-2.0-only material is incompatible with this GPL-3.0-only combined application unless every relevant rightsholder grants additional permission or relicenses the affected material. GPL-2.0-or-later material may be used under GPL-3.0 where its actual notices permit that choice.
 2. Apache-2.0 is compatible with GPL-3.0 under GPLv3 section 7; retain Apache notices and all applicable conditions. This does not make Apache-2.0 compatible with GPL-2.0-only.
 3. AGPL-3.0 may be combined with GPLv3 under AGPLv3 section 13, subject to the resulting work's AGPL obligations. Do not assume this is a GPL-3.0-only distribution without reviewing the complete combination.
-4. MIT, BSD, ISC, zlib, 0BSD and similar permissive licences are generally compatible, subject to preserving their notices and reviewing patent/advertising clauses and file-level exceptions.
+4. MIT, BSD, ISC, zlib, 0BSD and similar permissive licences are generally compatible, subject to preserving notices and reviewing patent/advertising clauses and file-level exceptions.
 5. LGPL-2.1-or-later and LGPL-3.0-or-later components can be combined with GPLv3 when their respective terms are met. Preserve complete corresponding source, notices, modifications and relinking rights as applicable.
 6. Pin full commit IDs and archive hashes. Never vendor a moving branch.
 7. Enumerate submodules, generated sources, build tools, firmware and transitive dependencies.
