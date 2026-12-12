@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Akatsubaki Emu contributors
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: GPL-3.0-only
 
 import fnmatch
 import re
@@ -33,26 +33,25 @@ class ReuseLicenseFilesTests(unittest.TestCase):
         )
         self.assertEqual(missing, [], f"Missing REUSE license texts: {missing}")
 
-    def test_root_license_contains_the_unmodified_gplv2_text(self):
+    def test_root_license_declares_gplv3(self):
         root_license = (ROOT / "LICENSE").read_text(encoding="utf-8")
-        gplv2 = (LICENSES / "GPL-2.0-only.txt").read_text(encoding="utf-8")
-        self.assertIn(gplv2, root_license)
-        self.assertIn("Copyright (c) 2026 Akatsubaki-Emu Contributors.", root_license)
-        self.assertIn("All rights are reserved", root_license)
+        gplv3 = (LICENSES / "GPL-3.0-only.txt").read_text(encoding="utf-8")
+        self.assertIn('SPDX-License-Identifier: GPL-3.0-only', root_license)
+        self.assertTrue(gplv3.startswith('GNU GENERAL PUBLIC LICENSE\\nVersion 3'))
 
-    def test_project_authored_groups_use_gpl_2_only(self):
+    def test_project_authored_groups_use_gpl_3_only(self):
         dep5 = DEP5.read_text(encoding="utf-8")
-        self.assertIn("License: GPL-2.0-only", dep5)
-        self.assertNotIn("GPL-3.0", dep5)
-        self.assertNotIn("Apache-2.0 AND GPL-2.0-only", dep5)
+        self.assertIn("License: GPL-3.0-only", dep5)
+        self.assertNotIn("License: GPL-2.0-only", dep5)
+        self.assertNotIn("Apache-2.0 AND GPL-3.0-only", dep5)
         bridge_block = next(
             block for block in dep5.split("\n\n")
             if "Files: iSteam/QEMUNativeBridge.c" in block
         )
         self.assertIn("Copyright: 2026 Akatsubaki Emu contributors", bridge_block)
-        self.assertIn("License: GPL-2.0-only", bridge_block)
+        self.assertIn("License: GPL-3.0-only", bridge_block)
         bridge_source = (ROOT / "iSteam/QEMUNativeBridge.c").read_text(encoding="utf-8")
-        self.assertIn("SPDX-License-Identifier: GPL-2.0-only", bridge_source)
+        self.assertIn("SPDX-License-Identifier: GPL-3.0-only", bridge_source)
         self.assertNotIn("UTM", bridge_source)
         self.assertNotIn("Apache-2.0", bridge_source)
 
@@ -79,13 +78,13 @@ class ReuseLicenseFilesTests(unittest.TestCase):
                 self.assertFalse((ROOT / path).exists())
                 self.assertNotIn(path, dep5)
 
-    def test_project_docs_and_remaining_sources_are_classified_gpl2_only(self):
+    def test_project_docs_and_remaining_sources_are_classified_gpl3_only(self):
         dep5 = DEP5.read_text(encoding="utf-8")
         docs_group = next(
             (block for block in dep5.split("\n\n") if "Files: docs/*" in block),
             "",
         )
-        self.assertIn("License: GPL-2.0-only", docs_group)
+        self.assertIn("License: GPL-3.0-only", docs_group)
         for path in (
             "iSteam/LegalNoticesViewController.swift",
             "scripts/build_fexcore_ios.sh",
