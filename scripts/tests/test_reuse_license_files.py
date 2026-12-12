@@ -36,8 +36,7 @@ class ReuseLicenseFilesTests(unittest.TestCase):
     def test_root_license_declares_gplv3(self):
         root_license = (ROOT / "LICENSE").read_text(encoding="utf-8")
         gplv3 = (LICENSES / "GPL-3.0-only.txt").read_text(encoding="utf-8")
-        self.assertIn('SPDX-License-Identifier: GPL-3.0-only', root_license)
-        self.assertTrue(gplv3.startswith('GNU GENERAL PUBLIC LICENSE\nVersion 3'))
+        self.assertEqual(gplv3, root_license)
 
     def test_project_authored_groups_use_gpl_3_only(self):
         dep5 = DEP5.read_text(encoding="utf-8")
