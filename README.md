@@ -19,11 +19,11 @@
   <p>
     <a href="https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/workflows/release.yml"><img src="https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/workflows/release.yml/badge.svg" alt="Build and release"></a>
     <a href="https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/workflows/build-core-only-ios.yml"><img src="https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/workflows/build-core-only-ios.yml/badge.svg" alt="Core-only iOS build"></a>
-    <a href="https://spdx.org/licenses/GPL-2.0-only.html"><img src="https://img.shields.io/badge/License-GPL--2.0--only-blue.svg" alt="GPL-2.0-only"></a>
+    <a href="https://spdx.org/licenses/GPL-3.0-only.html"><img src="https://img.shields.io/badge/License-GPL--2.0--only-blue.svg" alt="GPL-3.0-only"></a>
   </p>
 </div>
 
-> **Copyright (c) 2026 Akatsubaki-Emu Contributors.** Project-authored software, build/test code, CI workflows, project configuration and documentation throughout this repository are licensed under **GNU GPL-2.0-only**, except for third-party and reserved-brand files classified separately in `.reuse/dep5`.
+> **Copyright (c) 2026 Akatsubaki-Emu Contributors.** Project-authored software, build/test code, CI workflows, project configuration and documentation throughout this repository are licensed under **GNU GPL-3.0-only**, except for third-party and reserved-brand files classified separately in `.reuse/dep5`.
 >
 > **Branding is reserved.** The “Akatsubaki Emu” name and the logos, icons, screenshots and artwork in `Icons/` and `screenshots/` are **All Rights Reserved** and are not licensed under the GPL. Forks may modify and redistribute the GPL software, but must use a different name and their own branding unless written permission is granted.
 >
@@ -54,7 +54,7 @@ Hosted ARM64 AOT validation [#48136281988](https://github.com/Akatsubaki-Emu/Aka
 
 The latest Core-only IPA attempt [#48085401051](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/48085401051) failed a nested-signal stdout-order assertion. The last known successful unsigned diagnostic IPA, 0.1.711, came from earlier run [#47906987527](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/47906987527); it is not a current-main build. No current-main IPA is verified.
 
-QEMU Build & Release [#48084281474](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/48084281474) failed during the UTM dependency build; no QEMU JIT/TCI runtime artifact or full-system guest boot is verified. The pinned FEXCore iOS archive remains private and unlinked because it contains GPL-3.0-or-later modifications incompatible with the app's GPL-2.0-only licence; its 16 KiB host-page/W^X runtime adapter is also incomplete.
+QEMU Build & Release [#48084281474](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/48084281474) failed during the UTM dependency build; no QEMU JIT/TCI runtime artifact or full-system guest boot is verified. The pinned FEXCore iOS archive remains private and unlinked because it contains GPL-3.0-or-later modifications are compatible in principle; the private build still requires file-level provenance and integration review; its 16 KiB host-page/W^X runtime adapter is also incomplete.
 
 **No physical iPad guest execution is verified.** Host tests, hosted ARM64 execution, simulator builds and IPA packaging do not satisfy physical-device acceptance.
 
@@ -159,7 +159,7 @@ The Linux personality is a workload-scoped syscall, dynamic-loader, memory, proc
 | D3D8–D3D11 | DXVK → Vulkan → MoltenVK → Metal | Not integrated; exact Vulkan feature support and licensing must pass on iOS |
 | D3D12 | VKD3D-Proton → Vulkan → MoltenVK only if all required features exist; otherwise custom D3D12-to-Metal RHI | Not integrated; later/high-risk target. Apple's Metal Shader Converter converts shader IR; it is not a D3D12 API runtime. |
 
-FEXCore's pinned build has a GPL-3.0-or-later provenance blocker under the app's GPL-2.0-only licence. MoltenVK is Apache-2.0 and has a separate combined-work licence gate. This architecture is planned, not implemented; P0 physical-device guest execution remains the priority. See the [detailed plan](docs/IOS_LINUX_HOST_RUNTIME_AND_DIRECTX_TRANSLATION.md).
+FEXCore's pinned build has a GPL-3.0-or-later provenance is compatible in principle; integration remains unapproved pending file-level and dependency review. MoltenVK is Apache-2.0 and has a separate combined-work licence gate. This architecture is planned, not implemented; P0 physical-device guest execution remains the priority. See the [detailed plan](docs/IOS_LINUX_HOST_RUNTIME_AND_DIRECTX_TRANSLATION.md).
 
 ### Current implementation boundaries
 
@@ -192,7 +192,7 @@ Recent interpreter work has expanded the supported subset beyond basic integer i
 - **Platform compile:** [run #47906987269](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/47906987269) passed iOS ARM64 device-target, iOS Simulator, tvOS Simulator and visionOS compilation.
 - **Mirror sync and docs deployment:** [sync #47912446520](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/47912446520) synchronized GitHub main to GitLab main; [Pages #47912445922](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/47912445922) deployed successfully.
 - **QEMU:** [run #47906987417](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/47906987417) was cancelled; no QEMU runtime artifact or full-system guest boot is verified.
-- **FEXCore:** [run #47911452242](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/47911452242) built a private iOS ARM64 research artifact. GPL-3.0-or-later modifications inside the pinned core conflict with the app's GPL-2.0-only licence; do not link or ship. 16 KiB host-page/W^X integration remains incomplete.
+- **FEXCore:** [run #47911452242](https://github.com/Akatsubaki-Emu/Akatsubaki-Emu/actions/runs/47911452242) built a private iOS ARM64 research artifact. GPL-3.0-or-later modifications are compatible in principle; do not link or ship until file-level provenance, dependency closure and platform integration are audited. 16 KiB host-page/W^X integration remains incomplete.
 
 Hosted ARM64 guest execution is real emulator evidence, but it is not physical iPad execution. The IPA remains unsigned and has not been installed or run on physical iOS hardware.
 
@@ -207,7 +207,7 @@ This table describes implemented scope, not a promise that every listed path has
 | **Windows PE executables** | Inspection/metadata work only; Windows execution is not implemented |
 | **Wine / Proton** | Planned after the Darwin-hosted Linux user-mode personality and FEXCore; not integrated as a working runtime |
 | **QEMU full-system virtual machines** | Separate no-JIT TCI path; current Build & Release run is building UTM dependencies; no runtime artifact/guest boot is verified |
-| **FEXCore** | Not integrated or cleared for linking/shipping: the pinned core contains GPL-3.0-or-later modifications that conflict with the app's GPL-2.0-only licence; 4 KiB allocator assumptions also need 16 KiB iOS-page adaptation |
+| **FEXCore** | Not integrated or cleared for linking/shipping: the pinned core contains GPL-3.0-or-later modifications that conflict with the app's GPL-3.0-only licence; 4 KiB allocator assumptions also need 16 KiB iOS-page adaptation |
 | **Box64** | A bridge exists, but no verified packaged/enabled Box64 runtime is available; secondary alternative to FEXCore, not a concurrent engine |
 | **Graphics, audio and controllers** | No production guest graphics/audio translation or complete input support is verified; DXVK/VKD3D-Proton and Vulkan-to-Metal remain planned only |
 | **iOS / iPadOS** | Primary application target; experimental |
@@ -254,7 +254,7 @@ Do not infer a successful build from a queued workflow or a successful unrelated
 - [Core-only iOS diagnostic build and test guide](docs/CORE_ONLY_IOS_TEST_BUILD.md)
 - [Ubuntu 24.04 x86-64 guest image](docs/UBUNTU_GUEST_IMAGE.md)
 - [iOS Linux user-mode personality and DirectX translation plan](docs/IOS_LINUX_HOST_RUNTIME_AND_DIRECTX_TRANSLATION.md)
-- [GPL-2.0-only-compatible upstream component shortlist](docs/GPL2_COMPATIBLE_UPSTREAM_COMPONENTS.md)
+- [GPL-3.0-only-compatible upstream component shortlist](docs/GPL2_COMPATIBLE_UPSTREAM_COMPONENTS.md)
 - [Vendored upstream source inventory and workflow](docs/VENDORED_UPSTREAM_SOURCES.md)
 - [Clean upstream FEXCore iOS build](docs/CLEAN_FEXCORE_IOS_BUILD.md)
 - [Contributing](CONTRIBUTING.md)
@@ -267,7 +267,7 @@ Translated READMEs: [繁體中文（香港粵語）](README.zh-HK.md) · [日本
 Akatsubaki Emu uses, builds against, or studies several independent open-source projects. The table distinguishes code actually used from reference-only projects. Upstream licences and copyright notices remain with their respective projects; none of these attributions grants permission to relicense upstream code.
 
 - **[QEMU](https://www.qemu.org/)** — full-system emulator in the separate iOS TCI/JIT build path. The separate QEMU JIT and standard-TCI build paths do not by themselves prove a full-system guest boot. No physical-device full-system guest boot is verified, and public distribution remains gated by the exact source/dependency review. QEMU's project-level licence is GPL version 2, with file-level SPDX notices and permissively licensed TCG components. The exact JIT/TCI linked-object and dependency closure must pass the distribution audit.
-- **[UTM](https://github.com/utmapp/UTM)** — pinned build system and QEMU integration source. UTM's repository-level licence is Apache-2.0 and remains applicable to UTM-authored material under its licence. The app-side `QEMUNativeBridge.c` is an independently authored Akatsubaki adapter classified GPL-2.0-only. The owner-confirmed QEMU/UTM licensing issue was resolved on 2026-12-02; separate exact source/object provenance, dependency, corresponding-source and release checks still apply.
+- **[UTM](https://github.com/utmapp/UTM)** — pinned build system and QEMU integration source. UTM's repository-level licence is Apache-2.0 and remains applicable to UTM-authored material under its licence. The app-side `QEMUNativeBridge.c` is an independently authored Akatsubaki adapter classified GPL-3.0-only. The owner-confirmed QEMU/UTM licensing issue was resolved on 2026-12-02; separate exact source/object provenance, dependency, corresponding-source and release checks still apply.
 - **[FEX-Emu / FEXCore](https://github.com/FEX-Emu/FEX)** — the separate private `c306f03` Madeira-modified archive contains GPL-3.0-or-later code and must not be linked or shipped. A clean upstream MIT-baseline source set at `f9c0c5acf58cac6d553ead1c79224d4283e1d2c1`, with pinned fmt/xxHash/unordered_dense dependencies, is now vendored under `third_party/upstream/fexcore-src`; it is source-only and not built or linked. Its SoftFloat/Cephes BSD notices and full file-level licence closure remain under audit. iOS host, 16 KiB page and W^X adaptation remain incomplete.
 - **[Box64](https://github.com/ptitSeb/box64)** — MIT-licensed source snapshot vendored at `third_party/upstream/box64` (commit `3c3aa710ae1513dfb5fe51ab00b572cf26c10834`). It is not compiled, linked or enabled as a runtime backend; Darwin/iOS process, syscall, memory and threading adaptations remain incomplete.
 - **[DroidDeck](https://github.com/Droid-Deck/DroidDeck)** — the linked upstream repository's current LICENSE is **GPL-3.0-only**, not Apache-2.0. It is used as a feature and architecture reference only; no DroidDeck source code is copied or integrated into Akatsubaki Emu.
@@ -278,9 +278,9 @@ Akatsubaki Emu uses, builds against, or studies several independent open-source 
 - **The Akatsubaki Emu team** - maintainers and contributors of Akatsubaki Emu
 
 These acknowledgements do not imply endorsement, affiliation, redistribution of upstream source, or an operational backend unless explicitly stated above. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for exact pinned revisions and licence boundaries.
-Read the complete [project licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md), including upstream attributions, SPDX identifiers, bundled/reference distinctions and GPLv2 Section 3 source-availability information. These documents are bundled in the iOS, tvOS and visionOS app targets and exposed through first-launch credits and Settings.
+Read the complete [project licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md), including upstream attributions, SPDX identifiers, bundled/reference distinctions and third-party corresponding-source obligations. These documents are bundled in the iOS, tvOS and visionOS app targets and exposed through first-launch credits and Settings.
 
-Project-authored software, build/test code, CI workflows, project configuration and documentation are licensed under **GNU GPL-2.0-only**, except for third-party and reserved-brand files recorded in [`.reuse/dep5`](.reuse/dep5). The native QEMU bridge is independently authored and classified GPL-2.0-only. The previously raised QEMU/UTM licensing issue was owner-confirmed resolved on 2026-12-02. A QEMU-enabled release still has separate evidence gates for the exact linked source/dependency closure, corresponding source, signing and qualified release validation; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The GPL-2.0-only licence does not prohibit commercial distribution or charging for copies; distributors must comply with its licence terms, including the corresponding-source obligations for covered works. The separate branding restrictions protect the project name and artwork, not the GPL freedoms granted to the software.
+Project-authored software, build/test code, CI workflows, project configuration and documentation are licensed under **GNU GPL-3.0-only**, except for third-party and reserved-brand files recorded in [`.reuse/dep5`](.reuse/dep5). The native QEMU bridge is independently authored and classified GPL-3.0-only. The previously raised QEMU/UTM licensing issue was owner-confirmed resolved on 2026-12-02. QEMU-derived runtime code remains separately licensed under its upstream terms and must not be combined with the GPL-3.0-only application unless every selected file and linked object is proven GPL-3.0-compatible or separately relicensed; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The GPL-3.0-only licence permits commercial distribution; distributors must comply with its terms, including GPLv3 corresponding-source and (where applicable) installation-information obligations. The separate branding restrictions protect the project name and artwork, not the GPL freedoms granted to the software.
 
 The “Akatsubaki Emu” name and all project logos, icons, screenshots and artwork in `Icons/` and `screenshots/` are **All Rights Reserved** and are not GPL-licensed. Forks may redistribute modified GPL software under a different name and with original branding; use of the Akatsubaki Emu name or artwork requires separate written permission.
 
