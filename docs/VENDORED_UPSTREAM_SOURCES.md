@@ -1,7 +1,7 @@
 # Vendored upstream sources
 
 **Edition:** Akatsubaki Emu only  
-**Application licence:** GPL-2.0-only  
+**Application licence:** GPL-3.0-only  
 **Policy:** immutable upstream snapshots; preserve original licences; never import Plus-only material. Root-level licence screening is not a substitute for per-file review.
 
 ## Current vendored set
@@ -44,7 +44,7 @@ All snapshots are deliberately excluded from `project.yml` and application link 
 - QEMU/UTM remains its separate full-system subsystem and existing pinned source/build workflow; do not duplicate it with a second QEMU source tree.
 - The clean upstream FEXCore source is now vendored separately from the Madeira-modified private build. Its FEXCore root licence is MIT; SoftFloat-3e carries BSD-3-Clause source headers, Cephes carries its BSD permission notice, fmt/unordered_dense are MIT and xxHash is BSD-2-Clause. The exact clean upstream source filter omits the Madeira fork's GPL-3.0-affected changes and optional Vulkan/DRM/test submodules. Complete file-level audit and a dedicated iOS CMake/host-adaptation build are still pending. The old c306f03 Madeira archive remains private and excluded.
 - Wine and selected Proton components remain later work after the Darwin-hosted Linux dynamic runtime and Wine process/wineserver lifecycle are implemented.
-- DXVK/VKD3D-Proton remain later candidates; the current Vulkan-to-Metal route is not cleared because MoltenVK is Apache-2.0 under the present GPL-2.0-only application policy.
+- DXVK/VKD3D-Proton remain later candidates; the current Vulkan-to-Metal route is not cleared because MoltenVK is Apache-2.0 under the GPL-3.0-only application policy (Apache-2.0 is compatible in principle; exact component closure still needs review).
 
 ## Explicit exclusions
 
