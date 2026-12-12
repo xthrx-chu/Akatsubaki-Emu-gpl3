@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST=ROOT/"third_party/upstream/manifest.json"
 LOCK_PATH=ROOT/"third_party/upstream/LOCK.json"
-ALLOWED_LICENSES={"MIT","Zlib","BSD-2-Clause","BSD-3-Clause","ISC","LGPL-2.1-only","LGPL-2.1-or-later","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later"}
+ALLOWED_LICENSES={"MIT","Zlib","BSD-2-Clause","BSD-3-Clause","ISC","0BSD","BSL-1.0","OFL-1.1","Apache-2.0","MPL-2.0","LGPL-2.1-only","LGPL-2.1-or-later","LGPL-3.0-only","LGPL-3.0-or-later","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later"}
 ALLOWED_FILE_LICENSES=ALLOWED_LICENSES|{"GPL-2.0-or-later WITH Linux-syscall-note","GPL-3.0-only WITH Linux-syscall-note","GPL-3.0-or-later WITH Linux-syscall-note"}
 COMMIT_PATTERN=re.compile(r"^[0-9a-f]{40}$")
 REPOSITORY_PATTERN=re.compile(r"^https://(?:github\.com|gitlab\.freedesktop\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git$")
