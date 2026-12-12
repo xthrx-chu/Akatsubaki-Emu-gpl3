@@ -100,3 +100,11 @@ The source packaging workflow is configured but has not yet generated a verified
 Project-authored software, build/test code, CI workflows, project configuration and documentation are GPL-3.0-only except where `.reuse/dep5` records third-party or reserved-brand terms. The native bridge is project-authored GPL-3.0-only. QEMU-derived code remains under its upstream per-file terms and is not cleared for inclusion in the GPL-3.0-only combined application; it requires a separate build/distribution boundary or compatible relicensing of every included file.
 
 The “Akatsubaki Emu” name, logos, icons, screenshots and artwork in `Icons/` and `screenshots/` are reserved and licensed under `LicenseRef-AllRightsReserved`, not under the GPL. The project name and artwork may not be used to identify or promote modified forks without separate written permission.
+
+## GPL-3 fork distribution boundary and Madeira audit
+
+This repository's application licence is GPL-3.0-only. QEMU is excluded from the GPL-3 combined application unless the exact linked file/object/dependency closure is shown to be GPL-3-compatible or all necessary rightsholders grant explicit additional permission. QEMU's project-level GPLv2 statement and per-file licensing do not establish that result; selecting TCI does not remove the licensing issue. The QEMU/UTM build, runtime and packaging workflows must not publish a QEMU-enabled GPL-3 app while this gate is unresolved.
+
+Madeira is an external GPL-3.0-or-later project with a narrowly scoped Madeira Converter Exception. Its exception does not relicense upstream Wine or unrelated third-party code. FEX, Wine, DXMT, Madeira Dock, nested rpmalloc, FFmpeg, GnuTLS, Nettle, GMP, Mesa, MoltenVK, shader/compiler libraries, firmware, toolchains and proprietary Apple/Microsoft inputs retain their own licence boundaries. See [GPL-3 cleanup and Madeira audit](docs/GPL3_CLEANUP_AND_MADEIRA_AUDIT.md) for exact upstream commit links and admission requirements.
+
+No Madeira source is claimed to be vendored or integrated by this notice. New imports remain blocked until the existing vendor admission gate has a commit-bound per-file inventory, complete nested dependency provenance, retained notices and release-package verification. Existing source-only snapshots are not certified merely by being present.
