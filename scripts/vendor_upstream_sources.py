@@ -7,8 +7,8 @@ from pathlib import Path, PurePosixPath
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST=ROOT/"third_party/upstream/manifest.json"
 LOCK_PATH=ROOT/"third_party/upstream/LOCK.json"
-ALLOWED_LICENSES={"MIT","Zlib","BSD-2-Clause","BSD-3-Clause","ISC","LGPL-2.1-only","LGPL-2.1-or-later","GPL-2.0-only","GPL-2.0-or-later"}
-ALLOWED_FILE_LICENSES=ALLOWED_LICENSES|{"GPL-2.0-only WITH Linux-syscall-note","GPL-2.0-or-later WITH Linux-syscall-note"}
+ALLOWED_LICENSES={"MIT","Zlib","BSD-2-Clause","BSD-3-Clause","ISC","LGPL-2.1-only","LGPL-2.1-or-later","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later"}
+ALLOWED_FILE_LICENSES=ALLOWED_LICENSES|{"GPL-2.0-or-later WITH Linux-syscall-note","GPL-3.0-only WITH Linux-syscall-note","GPL-3.0-or-later WITH Linux-syscall-note"}
 COMMIT_PATTERN=re.compile(r"^[0-9a-f]{40}$")
 REPOSITORY_PATTERN=re.compile(r"^https://(?:github\.com|gitlab\.freedesktop\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git$")
 
@@ -86,7 +86,7 @@ def validate_archive_file_inventory(staging: Path, inventory: dict) -> None:
 def validate_manifest(document: dict) -> list[dict]:
     if document.get("schema_version")!=1 or document.get("edition")!="Akatsubaki Emu":
         raise VendorError("manifest schema/edition is not Akatsubaki Emu")
-    if document.get("project_license")!="GPL-2.0-only":
+    if document.get("project_license")!="GPL-3.0-only":
         raise VendorError("unexpected application licence")
     sources=document.get("sources")
     if not isinstance(sources,list) or not sources:
@@ -215,7 +215,7 @@ def main()->int:
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("--manifest",type=Path,default=DEFAULT_MANIFEST)
     args=parser.parse_args(); document=json.loads(args.manifest.read_text(encoding="utf-8"))
     sources=validate_manifest(document)
-    lock={"schema_version":1,"edition":"Akatsubaki Emu","project_license":"GPL-2.0-only","sources":[vendor_one(item) for item in sources]}
+    lock={"schema_version":1,"edition":"Akatsubaki Emu","project_license":"GPL-3.0-only","sources":[vendor_one(item) for item in sources]}
     LOCK_PATH.parent.mkdir(parents=True,exist_ok=True)
     LOCK_PATH.write_text(json.dumps(lock,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print(f"Vendored {len(sources)} pinned Akatsubaki Emu source snapshots.")
