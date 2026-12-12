@@ -1,6 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2026 Akatsubaki Emu contributors
- * SPDX-License-Identifier: GPL-2.0-only
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * Project-authored adapter for the documented QEMU system-emulator lifecycle
  * and QMP control interfaces.
