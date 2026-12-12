@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Akatsubaki Emu contributors
-# SPDX-License-Identifier: GPL-2.0-only
-"""Fail-closed checks for a GPL-2.0-only QEMU runtime distribution."""
+# SPDX-License-Identifier: GPL-3.0-only
+"""Audit a separately licensed QEMU runtime; never authorize GPL-3 app bundling."""
 
 from __future__ import annotations
 
