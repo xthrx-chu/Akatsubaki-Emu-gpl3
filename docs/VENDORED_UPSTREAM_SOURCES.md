@@ -2,7 +2,7 @@
 
 **Edition:** Akatsubaki Emu only  
 **Application licence:** GPL-3.0-only  
-**Policy:** immutable upstream snapshots; preserve original licences; never import Plus-only material. Root-level licence screening is not a substitute for per-file review.
+**Policy:** immutable upstream snapshots; preserve original licences; never import material whose exact source/dependency closure is incompatible with this GPL-3.0-only application. Root-level licence screening is not a substitute for per-file review. See [GPL-3 cleanup and Madeira audit](GPL3_CLEANUP_AND_MADEIRA_AUDIT.md).
 
 ## Current vendored set
 
@@ -21,7 +21,7 @@ The vendor workflow downloads exact commits, verifies the checked-out SHA and re
 
 This section records repository-level and selected file/submodule evidence. Observed branch revisions are research references only: none of these additional candidates has been pinned or imported, so no archive SHA-256 is claimed.
 
-- **QEMU — https://github.com/qemu/qemu:** root licence identifies GPL version 2, but .gitmodules declares numerous independent firmware and test submodules, including SeaBIOS, SLOF, iPXE, OpenBIOS, U-Boot, EDK II and OpenSBI. Preserve the existing QEMU/UTM subsystem; any new source closure must pin and audit every linked file, patch, generated input, firmware and dependency independently.
+- **QEMU — https://github.com/qemu/qemu:** excluded from the GPL-3.0-only combined application unless the exact linked file/object/dependency closure is proven GPL-3-compatible or all necessary rightsholders grant explicit permission. Root licence identifies GPL version 2, and .gitmodules declares numerous independent firmware and test submodules, including SeaBIOS, SLOF, iPXE, OpenBIOS, U-Boot, EDK II and OpenSBI. TCI does not remove this licensing gate. Do not ship a QEMU-enabled GPL-3 app until exact linked files, patches, generated inputs, firmware, dependencies and corresponding source have been reviewed.
 - **Wine — https://github.com/wine-mirror/wine:** root LICENSE selects LGPL-2.1-or-later. The repository includes separately licensed bundled libraries including Capstone, compiler-rt, FAudio, FFmpeg, FluidSynth, ICU, JPEG/JXR, LCMS2, LDAP, mpg123, PNG, SymCrypt, libunwind, VKD3D, libxml2, libxslt and zlib. Do not import the complete tree until each library and build/link closure is audited; preserve LGPL corresponding-source and relinking obligations.
 - **DXVK — https://github.com/doitsujin/dxvk:** root licence is zlib/libpng. .gitmodules declares DirectX headers, Vulkan-Headers, SPIRV-Headers, libdisplay-info and dxbc-spirv. Pin and audit each selected dependency. SPIRV-Headers is distinct from excluded SPIRV-Cross; MoltenVK remains excluded.
 - **Capstone — https://github.com/capstone-engine/capstone:** primary licence text is LICENSES/LICENSE.TXT. The repository also contains an Apache-2.0 licence for its VB6 binding and a separate LLVM/University of Illinois licence text. Exclude the Apache-2.0 VB6 binding; the LLVM/University of Illinois notice is not itself Apache-2.0, but still requires per-file provenance review.
