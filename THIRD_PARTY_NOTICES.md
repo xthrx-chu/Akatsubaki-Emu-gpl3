@@ -2,16 +2,16 @@
 
 This document distinguishes upstream code used in the build from projects consulted only as references. Copyright and licence terms for third-party material remain unchanged. Akatsubaki Emu does not relicense upstream code.
 
-## GPL-2.0-only-compatible candidates — not yet integrated
+## GPL-3.0-compatible candidates — not yet integrated
 
-The following projects have licence families that can be compatible with the current GPL-2.0-only application **subject to exact source and dependency review**. This is a planning inventory, not a record that code has been copied, linked or shipped. The detailed conditions are maintained in [docs/GPL2_COMPATIBLE_UPSTREAM_COMPONENTS.md](docs/GPL2_COMPATIBLE_UPSTREAM_COMPONENTS.md).
+The following projects have licence families that can be compatible with the current GPL-3.0-only application **subject to exact source and dependency review**. This is a planning inventory, not a record that code has been copied, linked or shipped. The detailed conditions are maintained in [docs/GPL2_COMPATIBLE_UPSTREAM_COMPONENTS.md](docs/GPL2_COMPATIBLE_UPSTREAM_COMPONENTS.md).
 
 | Project | Stated upstream licence | Intended role | Current boundary |
 |---|---|---|---|
 | [Box64](https://github.com/ptitSeb/box64) | MIT | Alternative x86-64 Linux userspace translator | Source snapshot vendored at `third_party/upstream/box64` (commit `3c3aa710ae1513dfb5fe51ab00b572cf26c10834`); not linked, enabled or packaged as a runtime |
 | [Clean upstream FEXCore](https://github.com/FEX-Emu/FEX) | MIT upstream baseline, with separately licensed support components | Primary x86-64 → ARM64 translator candidate | Clean upstream commit `f9c0c5acf58cac6d553ead1c79224d4283e1d2c1` and required MIT/BSD support sources are vendored under `third_party/upstream/fexcore-src`; source-only, not linked. The separate Madeira-modified GPL-3.0-or-later archive remains private and unlinked |
-| [QEMU](https://github.com/qemu/qemu) | GPL version 2 for the emulator as a whole; per-file licences vary | Full-system emulator / TCG-TCI | Candidate only after exact GPLv2-compatible linked-object closure and UTM-origin input review; owner-confirmed QEMU/UTM issue resolution is recorded separately |
-| [DXVK](https://github.com/doitsujin/dxvk) | zlib/libpng | D3D8/9/10/11 → Vulkan | Its own licence is compatible; the current MoltenVK Apache-2.0 Vulkan-to-Metal route is not cleared for this GPL-2.0-only combined app |
+| [QEMU](https://github.com/qemu/qemu) | GPL-2.0-or-later default with GPL-2.0-only files and per-file exceptions | Full-system emulator / TCG-TCI | Not cleared for the GPL-3.0-only application; keep separately licensed and out of the combined app unless every selected linked file is GPL-3.0-compatible or separately relicensed |
+| [DXVK](https://github.com/doitsujin/dxvk) | zlib/libpng | D3D8/9/10/11 → Vulkan | Its own licence is compatible; Apache-2.0 is GPL-3.0-compatible in principle; MoltenVK still needs exact dependency and notice review |
 | [VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton) | LGPL-2.1-or-later | D3D12 → Vulkan | Candidate subject to LGPL source/relinking obligations, dependency audit and Vulkan feature probes |
 | [SDL2 / SDL3](https://github.com/libsdl-org/SDL) | zlib | Optional input/audio backend | SDL3 source snapshot vendored at `third_party/upstream/SDL3` (commit `cac867d3352bfccf55b714d82ef501fc39309ab1`); SDL2 not vendored; neither is linked or enabled |
 | [ANGLE](https://github.com/google/angle) | BSD-3-Clause for project code | OpenGL ES → Metal | Only a curated BSD-compatible closure; optional Apache-2.0 and other third-party components must be excluded or separately cleared |
@@ -32,7 +32,7 @@ Do not add these external, unvendored candidates to .reuse/dep5 as if their sour
 - Pinned build input: UTM 5.0.9, commit `3d4b8d8cb1ce93a8b1a9610695c12487685f0c15`
 - UTM's repository-level licence is Apache-2.0. This licence applies to UTM-authored material covered by that project licence; it does not relicense QEMU or UTM's separately licensed dependencies.
 - The UTM iOS archives are intermediate build inputs. Akatsubaki extracts the QEMU runtime framework, required dependency frameworks and firmware/data; it does not bundle UTM's Swift UI wrapper.
-- The app-side `iSteam/QEMUNativeBridge.c` has been replaced with an independently authored adapter based on the exported QEMU lifecycle ABI and Akatsubaki's own C interface. The replacement contains no UTM source and is classified GPL-2.0-only in `.reuse/dep5`. This statement is limited to that bridge file: UTM build scripts, patch inputs, submodules and linked dependencies retain their own licences and must be audited separately. A clean bridge does not itself establish compatibility of the final QEMU runtime or combined app.
+- The app-side `iSteam/QEMUNativeBridge.c` has been replaced with an independently authored adapter based on the exported QEMU lifecycle ABI and Akatsubaki's own C interface. The replacement contains no UTM source and is classified GPL-3.0-only in `.reuse/dep5`. This statement is limited to that bridge file: UTM build scripts, patch inputs, submodules and linked dependencies retain their own licences and must be audited separately. A clean bridge does not itself establish compatibility of the final QEMU runtime or combined app.
 - Copyright attribution for the referenced UTM source: Copyright © 2020–2022 osy and UTM contributors. Apache-2.0 text is included in `LICENSES/Apache-2.0.txt`.
 
 ## Reference projects and private evaluation builds — no source linked into the app
@@ -97,6 +97,6 @@ The source packaging workflow is configured but has not yet generated a verified
 
 ## Project licence and brand assets
 
-Project-authored software, build/test code, CI workflows, project configuration and documentation are GPL-2.0-only except where `.reuse/dep5` records third-party or reserved-brand terms. The native bridge is project-authored GPL-2.0-only; the QEMU runtime remains distribution-gated pending qualified review of its complete source, linked dependencies, UTM-origin inputs and combined-work status.
+Project-authored software, build/test code, CI workflows, project configuration and documentation are GPL-3.0-only except where `.reuse/dep5` records third-party or reserved-brand terms. The native bridge is project-authored GPL-3.0-only. QEMU-derived code remains under its upstream per-file terms and is not cleared for inclusion in the GPL-3.0-only combined application; it requires a separate build/distribution boundary or compatible relicensing of every included file.
 
 The “Akatsubaki Emu” name, logos, icons, screenshots and artwork in `Icons/` and `screenshots/` are reserved and licensed under `LicenseRef-AllRightsReserved`, not under the GPL. The project name and artwork may not be used to identify or promote modified forks without separate written permission.
