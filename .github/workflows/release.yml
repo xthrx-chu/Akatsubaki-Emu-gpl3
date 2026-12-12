@@ -590,10 +590,13 @@ jobs:
           import sys
 
           jobs = json.loads(os.environ["JOB_RESULTS"])
+          # qemu-runtime is intentionally skipped: GPL-3.0-only releases must
+          # not build or package the separately licensed QEMU/UTM runtime.
           non_success = {
               name: job.get("result", "missing")
               for name, job in jobs.items()
               if job.get("result") != "success"
+              and not (name == "qemu-runtime" and job.get("result") == "skipped")
           }
           if non_success:
               for name, result in sorted(non_success.items()):
@@ -602,12 +605,12 @@ jobs:
                       file=sys.stderr,
                   )
               print(
-                  "The workflow cannot report success unless every required job succeeds and none are skipped.",
+                  "The workflow cannot report success unless every required job succeeds; only the explicitly disabled qemu-runtime job may be skipped.",
                   file=sys.stderr,
               )
               raise SystemExit(1)
 
           print(
-              f"Verified {len(jobs)} required jobs: all succeeded; no jobs were skipped."
+              f"Verified {len(jobs)} required jobs: all succeeded; only the GPL-3-incompatible QEMU runtime job was intentionally skipped."
           )
           PY
