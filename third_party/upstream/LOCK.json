@@ -1,6 +1,6 @@
 {
   "edition": "Akatsubaki Emu",
-  "project_license": "GPL-2.0-only",
+  "project_license": "GPL-3.0-only",
   "schema_version": 1,
   "sources": [
     {
