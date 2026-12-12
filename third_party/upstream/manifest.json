@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "edition": "Akatsubaki Emu",
-  "project_license": "GPL-2.0-only",
+  "project_license": "GPL-3.0-only",
   "policy": "Immutable source pins only. Existing legacy snapshots remain source-only with file-level/dependency audit pending. New vendor paths are refused until every selected file, generated source, submodule, patch and transitive dependency has a completed compatible-licence audit with recorded evidence.",
   "sources": [
     {
