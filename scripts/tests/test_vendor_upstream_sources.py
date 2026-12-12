@@ -20,12 +20,12 @@ class VendorManifestTests(unittest.TestCase):
         self.assertNotIn("DroidDeck",json.dumps(self.manifest))
         self.assertNotIn("Akatsubaki Plus",json.dumps(self.manifest))
     def test_rejects_plus_only_or_incompatible_licences(self):
-        for licence in ("GPL-2.0-only","Apache-2.0","AGPL-3.0-only","MPL-2.0"):
+        for licence in ("GPL-2.0-only","AGPL-3.0-only"):
             with self.subTest(licence=licence):
                 changed=json.loads(json.dumps(self.manifest)); changed["sources"][0]["license"]=licence
                 with self.assertRaises(VendorError): validate_manifest(changed)
     def test_accepts_gpl3_compatible_root_license_families(self):
-        for licence in ("BSD-3-Clause","ISC","LGPL-2.1-only","LGPL-2.1-or-later","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later"):
+        for licence in ("BSD-3-Clause","ISC","0BSD","BSL-1.0","OFL-1.1","Apache-2.0","MPL-2.0","LGPL-2.1-only","LGPL-2.1-or-later","LGPL-3.0-only","LGPL-3.0-or-later","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later"):
             with self.subTest(licence=licence):
                 changed=json.loads(json.dumps(self.manifest)); changed["sources"][0]["license"]=licence
                 validate_manifest(changed)
@@ -58,13 +58,13 @@ class VendorManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); audit=root/"docs/upstream-audits/box64.json"; audit.parent.mkdir(parents=True)
             inventory={"schema_version":1,"source":source["name"],"commit":source["commit"],
-                       "selected_license":source["license"],"files":[{"path":"LICENSE","license":"Apache-2.0"}],
+                       "selected_license":source["license"],"files":[{"path":"LICENSE","license":"GPL-2.0-only"}],
                        "dependencies":[],"excluded_paths":[],"exceptions":source["exceptions"],"notices":[]}
             audit.write_text(json.dumps(inventory),encoding="utf-8")
             source["audit_evidence"]=["docs/upstream-audits/box64.json"]
             with self.assertRaises(VendorError): validate_new_source_admission(source,root)
             inventory["files"][0]["license"]="MIT"
-            inventory["dependencies"]=[{"name":"bad-dep","license":"GPL-3.0-or-later"}]
+            inventory["dependencies"]=[{"name":"bad-dep","license":"GPL-2.0-only"}]
             audit.write_text(json.dumps(inventory),encoding="utf-8")
             with self.assertRaises(VendorError): validate_new_source_admission(source,root)
 
